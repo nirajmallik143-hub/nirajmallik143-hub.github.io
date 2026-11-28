@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niraj Mallik (निरज मल्लिक) | Official 3D Story, GitHub README & Mallik Group</title>
+  <meta name="description" content="Official 3D interactive portfolio, story, and live GitHub README of Niraj Mallik (निरज मल्लिक) — Founder of Mallik Group, Sikshya Global AI, Humanity Nepal AI, and EcoThread." />
+  <meta name="keywords" content="Niraj Mallik, निरज मल्लिक, Mallik Group, Mallikgroup-for-Humanity, Sikshya Global AI, Humanity Nepal AI, EcoThread, Everest Origin, Nepal Developer" />
+  <meta name="author" content="Niraj Mallik" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nirajmallik143-hub.github.io/" />
+
+  <!-- Open Graph for Google & Social Search -->
+  <meta property="og:title" content="Niraj Mallik — Official 3D Story & GitHub Profile" />
+  <meta property="og:description" content="Explore the journey, projects, and live GitHub README of Niraj Mallik in interactive 3D viewing modes." />
+  <meta property="og:url" content="https://nirajmallik143-hub.github.io/" />
+  <meta property="og:type" content="profile" />
+
+  <!-- Google Knowledge Graph / Person Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Niraj Mallik",
+    "alternateName": ["निरज मल्लिक", "Neeraj Mallick"],
+    "url": "https://nirajmallik143-hub.github.io/",
+    "sameAs": [
+      "https://github.com/nirajmallik143-hub",
+      "https://github.com/Mallikgroup-for-Humanity",
+      "https://mallikgroup-for-humanity.github.io/"
+    ],
+    "jobTitle": "Founder & Software Developer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Mallik Group"
+    },
+    "birthPlace": {
+      "@type": "Place",
+      "name": "Shivasatakshi, Jhapa, Nepal"
+    },
+    "knowsAbout": ["Artificial Intelligence", "WebGL", "Three.js", "Python", "Software Engineering", "Automation"]
+  }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #050811;
+      --glass: rgba(13, 20, 38, 0.72);
+      --border: rgba(0, 240, 255, 0.25);
+      --accent: #00f0ff;
+      --accent2: #8b5cf6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+    }
+    .hud-nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 12px 20px;
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #00f0ff, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn:hover, .btn.active {
+      background: var(--accent);
+      color: #050811;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+    }
+    main {
+      position: relative; z-index: 10;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .hero-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease;
+    }
+    .hero-card h1 { font-size: 1.85rem; margin-bottom: 6px; color: #fff; }
+    .subtitle { color: var(--accent); font-size: 0.95rem; margin-bottom: 14px; }
+    .axioms {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      font-size: 0.85rem;
+      color: #ddd6fe;
+      margin-bottom: 16px;
+    }
+    .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .links-row a {
+      text-decoration: none; color: #fff;
+      background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(139,92,246,0.25));
+      border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem;
+    }
+    .timeline-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .story-node {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .story-node:hover { transform: translateY(-5px) scale(1.01); border-color: var(--accent); }
+    .story-node h3 { color: var(--accent); font-size: 1rem; margin-bottom: 8px; }
+    .story-node p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+
+    /* Live GitHub README Container */
+    .readme-box {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .readme-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    #readme-content { line-height: 1.65; font-size: 0.92rem; }
+    #readme-content h1, #readme-content h2, #readme-content h3 { color: #fff; margin: 16px 0 8px; }
+    #readme-content a { color: var(--accent); }
+    #readme-content table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    #readme-content th, #readme-content td {
+      border: 1px solid rgba(255,255,255,0.12); padding: 8px 10px; text-align: left;
+    }
+    #readme-content code {
+      background: rgba(0,240,255,0.12); padding: 2px 6px; border-radius: 5px; color: #7dd3fc;
+    }
+
+    /* 3D Viewing Mode Transforms */
+    body.mode-holo main { transform: perspective(1200px) rotateX(4deg); }
+    body.mode-orbit main { transform: perspective(1200px) rotateY(-4deg); }
+    body.mode-clean #bg-canvas { opacity: 0.18; }
+  </style>
+</head>
+<body class="mode-everest">
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="hud-nav">
+    <div class="brand">⚔️ NIRAJ MALLIK • 3D ARCHIVE</div>
+    <div class="controls">
+      <button class="btn active" onclick="set3DMode('everest', this)">🏔️ Everest 3D</button>
+      <button class="btn" onclick="set3DMode('holo', this)">🧊 Holo Tilt</button>
+      <button class="btn" onclick="set3DMode('orbit', this)">🌌 Cosmic Orbit</button>
+      <button class="btn" onclick="set3DMode('clean', this)">📄 Reader Mode</button>
+    </div>
+  </nav>
+
+  <main id="tilt-stage">
+    <section class="hero-card">
+      <h1>Niraj Mallik <span style="font-size:1.1rem;color:#94a3b8;">(निरज मल्लिक)</span></h1>
+      <div class="subtitle">Founder of Mallik Group • Self-Taught Software Architect & AI Systems Builder</div>
+      <div class="axioms">⚡ Think = Do &nbsp;•&nbsp; Problem + Solve = Success</div>
+      <p style="color:#cbd5e1;line-height:1.6;font-size:0.95rem;">
+        Originally from <strong>Shivasatakshi-4, Panchgachhi, Jhapa, Nepal</strong> and currently engineering open-source AI platforms, WebGL interfaces, and autonomous DevOps systems from <strong>Abu Dhabi, UAE</strong>.
+      </p>
+      <div class="links-row">
+        <a href="https://github.com/nirajmallik143-hub" target="_blank">GitHub Profile</a>
+        <a href="https://github.com/Mallikgroup-for-Humanity" target="_blank">Mallik Group Org</a>
+        <a href="https://sikshya-ai-global.netlify.app" target="_blank">Sikshya Global AI</a>
+        <a href="https://humanity-nepal-ai.vercel.app" target="_blank">Humanity Nepal 7G AI</a>
+      </div>
+    </section>
+
+    <section class="timeline-grid">
+      <div class="story-node">
+        <h3>🇳🇵 Roots in Jhapa, Nepal</h3>
+        <p>Grew up in Panchgachhi, Shivasatakshi. Operated family wholesale grocery supply to 300+ local shops at age 16 and passed Class 12 Management (79%) through pure self-study.</p>
+      </div>
+      <div class="story-node">
+        <h3>🌍 Gulf Resilience (Qatar & UAE)</h3>
+        <p>Completed 3 years in Qatar across security and 18-hour delivery operations, now working 12-hour night shifts in Abu Dhabi while building software during off-duty hours.</p>
+      </div>
+      <div class="story-node">
+        <h3>📱 Smartphone Engineering</h3>
+        <p>Built 40+ GitHub repositories, local LLM harnesses (llama.cpp), Python AST analyzers (EcoThread), and multilingual educational AI entirely on a mobile phone.</p>
+      </div>
+    </section>
+
+    <section class="readme-box">
+      <div class="readme-header">
+        <span style="font-weight:700;color:#00f0ff;">📄 LIVE GITHUB PROFILE README.md</span>
+        <a href="https://github.com/nirajmallik143-hub/nirajmallik143-hub/blob/main/README.md" target="_blank" style="color:#94a3b8;font-size:0.82rem;">View Raw on GitHub ↗</a>
+      </div>
+      <div id="readme-content">Loading live README.md from GitHub...</div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Live Fetch GitHub Profile README.md
+    fetch('https://raw.githubusercontent.com/nirajmallik143-hub/nirajmallik143-hub/main/README.md')
+      .then(res => res.ok ? res.text() : Promise.reject())
+      .then(md => {
+        document.getElementById('readme-content').innerHTML = marked.parse(md);
+      })
+      .catch(() => {
+        document.getElementById('readme-content').innerHTML =
+          '<p>Visit <a href="https://github.com/nirajmallik143-hub">github.com/nirajmallik143-hub</a> to view the full profile README.</p>';
+      });
+
+    // 2. Three.js 3D Everest Wireframe Peak + Particle Field
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 6, 18);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Everest 3D Mountain Wireframe Mesh
+    const geo = new THREE.ConeGeometry(9, 10, 32, 16, true);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+      const ridge = Math.sin(x * 1.4) * Math.cos(z * 1.4) * 0.85;
+      if (y < 4.5) {
+        pos.setX(i, x + ridge);
+        pos.setZ(i, z + ridge);
+      }
+    }
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x00f0ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.24
+    });
+    const everest = new THREE.Mesh(geo, mat);
+    everest.position.y = -1.5;
+    scene.add(everest);
+
+    // Cosmic Stars / Particles
+    const pGeo = new THREE.BufferGeometry();
+    const pCount = 900;
+    const pArr = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i++) {
+      pArr[i] = (Math.random() - 0.5) * 60;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xa78bfa, size: 0.14 });
+    const stars = new THREE.Points(pGeo, pMat);
+    scene.add(stars);
+
+    let speed = 0.003;
+    function set3DMode(mode, btn) {
+      document.body.className = 'mode-' + mode;
+      document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode === 'everest') { mat.color.setHex(0x00f0ff); speed = 0.003; camera.position.set(0, 6, 18); }
+      if (mode === 'holo')    { mat.color.setHex(0x38bdf8); speed = 0.007; camera.position.set(0, 9, 15); }
+      if (mode === 'orbit')   { mat.color.setHex(0xa78bfa); speed = 0.012; camera.position.set(4, 5, 16); }
+      if (mode === 'clean')   { speed = 0.001; }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      everest.rotation.y += speed;
+      stars.rotation.y -= speed * 0.4;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nirajmallik143-hub.github.io/sitemap.xml
